@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Taquería Los Weros - Menú Completo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: letter;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #ccc;
+        }
+
+        /* CONTENEDOR */
+        .menu-container {
+            width: 21.59cm;
+            height: 27.94cm;
+            background: rgba(255, 215, 0, 0.95);
+            border: 6px solid #000;
+            border-radius: 25px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER CON IMAGEN + ANIMACIÓN */
+        .menu-header {
+            background: 
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url('taq_men/assets/images/TacosP.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            padding: 8px 20px;
+            border-bottom: 4px solid black;
+        }
+
+        /* TEXTO HEADER */
+        .header-title h1,
+        .header-title h2,
+        .tagline {
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        .header-title h1 {
+            font-size: 1.5em;
+            font-weight: 900;
+        }
+
+        .header-title h2 {
+            font-size: 2em;
+        }
+
+        /* ANIMACIÓN FLOAT */
+        @keyframes float {
+            50% { transform: translateY(-3px); }
+        }
+
+        /* BANNER CON GLOW */
+        .promo-banner {
+            background: linear-gradient(90deg, #C41E3A, #ff4d6d);
+            color: white;
+            text-align: center;
+            font-weight: 900;
+            font-size: 1.5em;
+            padding: 12px;
+            letter-spacing: 2px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #fff; }
+            to { box-shadow: 0 0 20px #fff; }
+        }
+
+        /* CONTENIDO */
+        .menu-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 15px;
+            flex: 1;
+        }
+
+        /* COLUMNAS */
+        .menu-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* TARJETAS CON EFECTO */
+        .menu-section {
+            background: #fff8cc;
+            padding: 10px;
+            border-radius: 15px;
+            border: 2px dashed #000;
+            transition: 0.3s;
+        }
+
+        .menu-section:hover {
+            transform: scale(1.02);
+        }
+
+        /* TITULOS */
+        .section-title {
+            color: #C41E3A;
+            font-weight: 900;
+        }
+
+        /* ITEMS CON ANIMACIÓN */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dashed black;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateX(5px);
+            color: #C41E3A;
+        }
+
+        /* PRECIOS */
+        .item-price {
+            background: #C41E3A;
+            color: white;
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* IMAGEN */
+        .menu-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .menu-image img {
+            max-width: 220px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .menu-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        .menu-footer {
+            background: linear-gradient(90deg, #FF8C00, #FFA500);
+            text-align: center;
+            padding: 12px;
+        }
+
+        .footer-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .footer-extra {
+            font-size: 1em; 
+            font-weight: 500;
+            color: #fffcfc;
+        }
+
+        /* Estilos adicionales para el botón de impresión y mejoras visuales */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.2s ease;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .print-btn:hover {
+            background: #b71c1c;
+            transform: scale(1.02);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+        }
+        @media print {
+            .print-btn {
+                display: none !important;
+            }
+            body {
+                background: rgb(235, 16, 16);
+                padding: 0;
+                margin: 0;
+            }
+            .menu-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0.2in;
+                max-width: 100%;
+            }
+            .menu-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* ========== SOLO AJUSTES RESPONSIVOS - SIN MODIFICAR DISEÑO ORIGINAL ========== */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+                background: #ccc;
+            }
+            
+            .menu-container {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                min-height: auto;
+                margin: 0 auto;
+            }
+            
+            .menu-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .menu-image img {
+                max-width: 100%;
+                height: auto;
+            }
+            
+            .print-btn {
+                top: 10px;
+                right: 10px;
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .promo-banner {
+                font-size: 1.2em;
+                padding: 10px;
+            }
+            
+            .section-title {
+                font-size: 1.3em;
+            }
+            
+            .menu-item {
+                font-size: 0.95em;
+            }
+            
+            .footer-number {
+                font-size: 1.2em;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .menu-header {
+                padding: 8px 15px;
+            }
+            
+            .header-title h1 {
+                font-size: 1.2em;
+            }
+            
+            .header-title h2 {
+                font-size: 1.5em;
+            }
+            
+            .tagline {
+                font-size: 0.9em;
+            }
+            
+            .menu-content {
+                padding: 10px;
+                gap: 10px;
+            }
+            
+            .menu-section {
+                padding: 8px;
+            }
+            
+            .item-price {
+                padding: 2px 5px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BOTÓN IMPRIMIR 
+<button class="print-btn" onclick="imprimirMenu()">
+    🖨️ Imprimir / PDF
+</button> -->
+
+<div class="menu-container">
+    
+    <!-- HEADER CON IMAGEN -->
+    <div class="menu-header">
+        <div class="header-top">
+            <div class="header-title">
+                <h1>TAQUERÍA</h1>
+                <h2>LOS WEROS</h2>
+                <p class="tagline">TE OFRECEMOS</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- OFERTA DESTACADA -->
+    <div class="promo-banner">
+        TACOS DE PASTOR 2x1
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="menu-content">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="menu-column">
+            <div class="menu-section">
+                <h3 class="section-title">TACOS</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><span>Suadero</span><span class="item-price">$15</span></div>
+                    <div class="menu-item"><span>Longaniza</span><span class="item-price">$15</span></div>
+                    <div class="menu-item"><span>Pastor ⭐</span><span class="item-price">$15</span></div>
+                    <div class="menu-item"><span>Campechanos</span><span class="item-price">$15</span></div>
+                    <div class="menu-item"><span>Tripa y Cabeza</span><span class="item-price">$17</span></div>
+                    <div class="menu-item"><span>Tacos de lengua</span><span class="item-price">$30</span></div>
+                    <div class="menu-item"><span>Trozos</span><span class="item-price">$35</span></div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3 class="section-title">TORTAS</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><span>Suadero</span><span class="item-price">$45</span></div>
+                    <div class="menu-item"><span>Longaniza</span><span class="item-price">$45</span></div>
+                    <div class="menu-item"><span>Pastor</span><span class="item-price">$45</span></div>
+                    <div class="menu-item"><span>Campechanos</span><span class="item-price">$45</span></div>
+                    <div class="menu-item"><span>Con queso</span><span class="item-price">$50</span></div>
+                    <div class="menu-item"><span>Tripa o cabeza</span><span class="item-price">$48</span></div>
+                    <div class="menu-item"><span>Con queso</span><span class="item-price">$55</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="menu-column">
+            <div class="menu-section">
+                <h3 class="section-title">ESPECIALIDADES</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><span>Volcanes</span><span class="item-price">$20</span></div>
+                    <div class="menu-item"><span>Gringas</span><span class="item-price">$50</span></div>
+                    <div class="menu-item"><span>Quesadillas (3)</span><span class="item-price">$45</span></div>
+                    <div class="menu-item"><span>Pastor por kilo</span><span class="item-price">$270</span></div>
+                </div>
+            </div>
+
+            <div class="menu-image">
+                <img src="taq_men/assets/images/RoscaTacosP.png" alt="Deliciosos Tacos">
+            </div>
+
+            <div class="menu-section">
+                <h3 class="section-title">REFRESCOS</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><span>Coca-Cola</span><span class="item-price">$30</span></div>
+                    <div class="menu-item">
+                        <span>Agua del día</span>
+                        <span class="item-price">Medio $20</span>
+                        <span class="item-price">Litro $30</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h3 class="section-title">EXTRAS</h3>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <span>Orden de cebolla y nopales</span>
+                        <span class="item-price">$15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="menu-footer">
+        <div class="footer-content">
+            <p class="footer-extra">ACEPTAMOS TRANSFERENCIAS</p>
+            <p class="footer-number">4152 3145 2184 1869</p>
+            <p class="footer-extra">¡Gracias por su preferencia!</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function imprimirMenu() {
+        window.print();
+    }
+</script>
+</body>
+</html>
